@@ -16,7 +16,6 @@ tooltip.style.pointerEvents = 'auto'
 tooltip.style.transition = 'opacity 0.2s ease, transform 0.2s ease'
 document.body.appendChild(tooltip)
 
-// Создаем backdrop для мобильных экранов
 const backdrop = document.createElement('div')
 backdrop.className = 'tooltip-backdrop'
 document.body.appendChild(backdrop)
@@ -37,25 +36,20 @@ function showTooltip(target: HTMLElement, content: HTMLElement | string) {
 	const isMobile = window.innerWidth <= 600
 
 	if (isMobile) {
-		// Для мобильных экранов - модальное окно
 
-		// Получаем название танка из target элемента
 		const tankName = target.querySelector('.tank-name')?.textContent || 'Танк'
 
-		// Добавляем заголовок танка
 		const tankTitle = document.createElement('h2')
 		tankTitle.className = 'tank-modal-title'
 		tankTitle.textContent = tankName
 		tooltip.appendChild(tankTitle)
 
-		// Добавляем кнопку закрытия
 		const closeButton = document.createElement('button')
 		closeButton.className = 'close-button'
 		closeButton.setAttribute('aria-label', 'Закрыть')
 		closeButton.addEventListener('click', () => hideTooltip(0))
 		tooltip.appendChild(closeButton)
 
-		// Оборачиваем содержимое в контейнер для колоночной верстки
 		const modalContent = document.createElement('div')
 		modalContent.className = 'modal-content'
 
@@ -67,16 +61,13 @@ function showTooltip(target: HTMLElement, content: HTMLElement | string) {
 
 		tooltip.appendChild(modalContent)
 
-		// Показываем backdrop
 		backdrop.classList.add('visible')
 
-		// Позиционируем модальное окно на весь экран (стили CSS уже настроены)
 		tooltip.style.position = 'fixed'
 		tooltip.style.top = '0'
 		tooltip.style.left = '0'
 		tooltip.style.transform = 'none'
 	} else {
-		// Для десктопа - обычный тултип
 		const rect = target.getBoundingClientRect()
 		const tooltipRect = tooltip.getBoundingClientRect()
 		const bodyPadding = 40
@@ -121,7 +112,6 @@ function hideTooltip(delay = 200) {
 	}, delay)
 }
 
-// Создаём карточки танков
 tanks.forEach((tank: TankData) => {
 	const tankItem = document.createElement('div')
 	tankItem.className = 'tank-item'
@@ -144,8 +134,6 @@ tanks.forEach((tank: TankData) => {
 	tankItem.appendChild(nameDiv)
 	grid.appendChild(tankItem)
 
-	// События для тултипа
-	// Для мобильных экранов - клик для открытия модального окна
 	tankItem.addEventListener('click', e => {
 		if (window.innerWidth <= 600) {
 			e.stopPropagation()
@@ -154,13 +142,10 @@ tanks.forEach((tank: TankData) => {
 		}
 	})
 
-	// Для десктопа - hover
 	tankItem.addEventListener('mouseenter', () => {
 		if (window.innerWidth > 600) {
-			// Отменяем таймер скрытия
 			if (hoverTimeout) clearTimeout(hoverTimeout)
 
-			// Если это тот же танк, не пересоздаем тултип
 			if (activeTank === tankItem) {
 				return
 			}
@@ -177,7 +162,6 @@ tanks.forEach((tank: TankData) => {
 	})
 })
 
-// Обработчики для тултипа
 tooltip.addEventListener('mouseenter', () => {
 	if (window.innerWidth > 600 && hoverTimeout) clearTimeout(hoverTimeout)
 })
@@ -186,14 +170,12 @@ tooltip.addEventListener('mouseleave', () => {
 	if (window.innerWidth > 600) hideTooltip(50)
 })
 
-// Закрытие модального окна при клике на backdrop
 backdrop.addEventListener('click', () => {
 	if (window.innerWidth <= 600) {
 		hideTooltip(0)
 	}
 })
 
-// Закрытие модального окна при нажатии Escape
 document.addEventListener('keydown', e => {
 	if (
 		e.key === 'Escape' &&
@@ -204,15 +186,12 @@ document.addEventListener('keydown', e => {
 	}
 })
 
-// Обработчик изменения размера окна
 window.addEventListener('resize', () => {
-	// Если тултип открыт и изменился режим (мобильный/десктоп), закрываем его
 	if (tooltip.style.visibility === 'visible') {
 		hideTooltip(0)
 	}
 })
 
-// Кнопка скролла вверх
 const scrollToTopButton = document.getElementById('scrollToTop')
 if (!scrollToTopButton) throw new Error('No #scrollToTop found')
 

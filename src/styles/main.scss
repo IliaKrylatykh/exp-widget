@@ -24,6 +24,7 @@ body {
 	color: $color-text;
 	background-color: $color-bg;
 	padding: 40px;
+	overflow-x: hidden;
 
 	@media (max-width: $break-md) {
 		padding: 30px;
@@ -206,7 +207,6 @@ body {
 			}
 		}
 
-		// Контейнер для содержимого модального окна
 		.modal-content {
 			margin-top: 60px;
 			display: flex;
@@ -216,7 +216,6 @@ body {
 	}
 }
 
-// Backdrop для модального окна на мобильных экранах
 .tooltip-backdrop {
 	position: fixed;
 	top: 0;

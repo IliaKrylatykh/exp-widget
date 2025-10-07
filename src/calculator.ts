@@ -1,3 +1,5 @@
+import starSvg from '/star.svg?url'
+
 interface CalculatorConfig {
 	initialValue?: number
 }
@@ -24,7 +26,6 @@ export function createCalculator(config: CalculatorConfig = {}) {
 	configTitle.textContent = 'Комплектация'
 	configSection.appendChild(configTitle)
 
-	// Создаем контейнер для радио группы
 	const radioGroup = document.createElement('div')
 	radioGroup.className = 'radio-group'
 
@@ -56,7 +57,6 @@ export function createCalculator(config: CalculatorConfig = {}) {
 
 	configSection.appendChild(radioGroup)
 
-	// Секция опыта танка
 	const experienceSection = document.createElement('div')
 	experienceSection.className = 'experience-section'
 
@@ -69,7 +69,7 @@ export function createCalculator(config: CalculatorConfig = {}) {
 
 	const starIcon = document.createElement('img')
 	starIcon.className = 'star-icon'
-	starIcon.src = 'public/star.svg'
+	starIcon.src = starSvg
 	starIcon.alt = 'Star'
 
 	const experienceValue = document.createElement('div')
@@ -82,7 +82,6 @@ export function createCalculator(config: CalculatorConfig = {}) {
 	experienceSection.appendChild(experienceTitle)
 	experienceSection.appendChild(experienceDisplay)
 
-	// Секция количества боев
 	const battlesSection = document.createElement('div')
 	battlesSection.className = 'battles-section'
 
@@ -90,7 +89,6 @@ export function createCalculator(config: CalculatorConfig = {}) {
 	battlesTitle.className = 'section-title'
 	battlesTitle.textContent = 'Количество боёв'
 
-	// Слайдер
 	const sliderContainer = document.createElement('div')
 	sliderContainer.className = 'slider-container'
 
@@ -111,7 +109,6 @@ export function createCalculator(config: CalculatorConfig = {}) {
 	sliderContainer.appendChild(progressBar)
 	sliderContainer.appendChild(slider)
 
-	// Инпут
 	const inputContainer = document.createElement('div')
 	inputContainer.className = 'input-container'
 
@@ -128,7 +125,6 @@ export function createCalculator(config: CalculatorConfig = {}) {
 	inputContainer.appendChild(battlesInput)
 	inputContainer.appendChild(hatch)
 
-	// Контейнер для всех элементов боев (для десктопа)
 	const battlesControls = document.createElement('div')
 	battlesControls.className = 'battles-controls'
 	battlesControls.appendChild(sliderContainer)
@@ -143,7 +139,6 @@ export function createCalculator(config: CalculatorConfig = {}) {
 	const bottomContainer = document.createElement('div')
 	bottomContainer.className = 'bottom-container'
 
-	// Для десктопа: комплектация + опыт танка сверху, бои снизу
 	topContainer.appendChild(configSection)
 	topContainer.appendChild(experienceSection)
 	bottomContainer.appendChild(battlesSection)
@@ -151,17 +146,13 @@ export function createCalculator(config: CalculatorConfig = {}) {
 	calculator.appendChild(topContainer)
 	calculator.appendChild(bottomContainer)
 
-	// Для мобильных устройств изменяем порядок элементов
 	if (window.innerWidth <= 600) {
-		// Очищаем контейнеры
 		topContainer.innerHTML = ''
 		bottomContainer.innerHTML = ''
 
-		// Новый порядок для мобильных: комплектация, заголовок боев, слайдер, инпут, опыт танка
 		topContainer.appendChild(configSection)
 		topContainer.appendChild(battlesTitle)
 
-		// Добавляем элементы боев по отдельности
 		bottomContainer.appendChild(sliderContainer)
 		bottomContainer.appendChild(inputContainer)
 		bottomContainer.appendChild(experienceSection)
