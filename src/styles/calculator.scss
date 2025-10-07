@@ -1,0 +1,686 @@
+$color-text: #aeac7e;
+
+.calculator {
+	border-radius: 8px;
+	font-family: Arial, sans-serif;
+	color: #e0e0e0;
+	position: relative;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+
+	.section-title {
+		color: $color-text;
+		font-weight: 700;
+		font-size: 28px;
+	}
+
+	.top-container {
+		display: flex;
+		gap: 20px;
+	}
+
+	.bottom-container {
+		display: flex;
+		align-items: flex-end;
+		gap: 20px;
+	}
+}
+
+.config-section {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	gap: 20px;
+
+	.radio-label {
+		display: flex;
+		align-items: center;
+		cursor: pointer;
+		font-size: 13px;
+		color: #c0c0c0;
+		transition: color 0.2s ease;
+		line-height: 18px;
+
+		&:hover {
+			color: #e0e0e0;
+		}
+	}
+
+	.radio-text {
+		display: flex;
+		align-items: center;
+	}
+
+	.radio-input {
+		display: none;
+
+		+ .radio-text::before {
+			content: '';
+			display: inline-block;
+			width: 18px;
+			height: 18px;
+			border: none;
+			border-radius: 50%;
+			margin-right: 8px;
+			transition: all 0.2s ease;
+			background: #dddddd;
+			vertical-align: middle;
+		}
+
+		&:checked + .radio-text::before {
+			background: #676767;
+			box-shadow: inset 0 0 0 4px #dddddd;
+		}
+
+		// В модальном режиме убираем псевдоэлементы слева
+		@media (max-width: 600px) {
+			+ .radio-text::before {
+				display: none;
+			}
+		}
+	}
+
+	.radio-group {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+}
+
+.experience-section {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 208px;
+	height: 126px;
+
+	.experience-display {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.star-icon {
+		width: 66px;
+		height: 66px;
+		filter: drop-shadow(0 0 8px rgba(255, 140, 0, 0.5));
+	}
+
+	.experience-value {
+		font-size: 56px;
+		font-weight: 700;
+		color: #f8aa31;
+		min-width: 60px;
+		transition: all 0.3s ease;
+		text-shadow: 0 0 8px rgba(255, 140, 0, 0.3);
+	}
+}
+
+.battles-section {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: space-between;
+	width: 100%;
+
+	.battles-controls {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+		margin-top: 18px;
+	}
+
+	.slider-container {
+		display: flex;
+		align-items: center;
+		width: 345px;
+		height: 57px;
+		padding: 14px 22px;
+		position: relative;
+		border-radius: 4px;
+		border: 1px solid transparent;
+		background: linear-gradient(0deg, #252525 0%, #727272 100%) padding-box,
+			linear-gradient(180deg, #4f4f4f 0%, #313131 100%) border-box;
+
+		.slider-track {
+			position: absolute;
+			top: 26px;
+			left: 22px;
+			right: 22px;
+			height: 5px;
+			margin: 0 5px;
+			background: #1d1d1f;
+			border-radius: 4px;
+			z-index: 1;
+		}
+
+		.progress-bar {
+			width: 0;
+			position: absolute;
+			margin-left: 5px;
+			top: 26px;
+			height: 5px;
+			background: linear-gradient(180deg, #ffd100 0%, #997d00 100%);
+			border-radius: 6px;
+			z-index: 2;
+			transition: none;
+		}
+
+		&::before {
+			content: '';
+			position: absolute;
+			top: 22px;
+			left: 22px;
+			right: 22px;
+			height: 13px;
+			background: #262626;
+			border-radius: 6px;
+			z-index: 0;
+		}
+
+		input[type='range'].battles-slider {
+			width: 100%;
+			height: 13px;
+			appearance: none;
+			background: transparent;
+			cursor: pointer;
+			z-index: 3;
+
+			&::-webkit-slider-thumb {
+				appearance: none;
+				width: 43px;
+				height: 44px;
+				background: url('/radio-controller.svg') center/contain no-repeat;
+			}
+
+			&::-moz-range-thumb {
+				border-radius: 50%;
+			}
+
+			&::-ms-thumb {
+				border-radius: 50%;
+			}
+		}
+	}
+
+	.input-container {
+		position: relative;
+		width: 128px;
+		height: 48px;
+		border: 4px solid #000;
+		border-radius: 8px;
+		background: linear-gradient(180deg, #4d4a3d 0%, #6e653f 100%);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		input.battles-input {
+			width: 100%;
+			height: 100%;
+			background: transparent;
+			border: none;
+			color: #a19d72;
+			text-align: right;
+			margin: 10px;
+			font-family: Arial;
+			font-weight: 700;
+			font-size: 34px;
+			line-height: 100%;
+			letter-spacing: 0%;
+			outline: none;
+			position: relative;
+			z-index: 2;
+			padding-right: 8px;
+
+			&::-webkit-outer-spin-button,
+			&::-webkit-inner-spin-button {
+				-webkit-appearance: none;
+				margin: 0;
+			}
+
+			&[type='number'] {
+				-moz-appearance: textfield;
+			}
+		}
+
+		.hatch {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-image: repeating-linear-gradient(
+				135deg,
+				rgba(0, 0, 0, 1) 0,
+				rgba(0, 0, 0, 1) 1px,
+				transparent 1px,
+				transparent 5px
+			);
+			pointer-events: none;
+			z-index: 1;
+		}
+	}
+}
+
+@keyframes experienceChange {
+	0% {
+		transform: scale(1);
+		text-shadow: 0 0 8px rgba(255, 140, 0, 0.3);
+	}
+	50% {
+		transform: scale(1.1);
+		text-shadow: 0 0 12px rgba(255, 140, 0, 0.6);
+	}
+	100% {
+		transform: scale(1);
+		text-shadow: 0 0 8px rgba(255, 140, 0, 0.3);
+	}
+}
+
+.experience-value.animating {
+	animation: experienceChange 0.3s ease-out;
+}
+
+@media (max-width: 750px) {
+	.calculator {
+		.section-title {
+			align-self: center;
+			font-size: 22px;
+		}
+	}
+
+	.config-section {
+		gap: 16px;
+
+		.radio-label {
+			font-size: 12px;
+		}
+
+		.radio-input {
+			+ .radio-text::before {
+				width: 16px;
+				height: 16px;
+				margin-right: 6px;
+			}
+
+			&:checked + .radio-text::before {
+				box-shadow: inset 0 0 0 3px #dddddd;
+			}
+		}
+	}
+
+	.experience-section {
+		width: 180px;
+		height: 100px;
+
+		.star-icon {
+			width: 52px;
+			height: 52px;
+		}
+
+		.experience-value {
+			font-size: 44px;
+			min-width: 50px;
+		}
+	}
+
+	.battles-section {
+		.battles-controls {
+			gap: 10px;
+			margin-top: 14px;
+		}
+
+		.slider-container {
+			width: 280px;
+			height: 48px;
+			padding: 12px 18px;
+
+			.slider-track {
+				top: 22px;
+				left: 18px;
+				right: 18px;
+				height: 4px;
+				margin: 0 4px;
+			}
+
+			.progress-bar {
+				top: 22px;
+				height: 4px;
+				margin-left: 4px;
+			}
+
+			&::before {
+				top: 19px;
+				left: 18px;
+				right: 18px;
+				height: 10px;
+			}
+
+			input[type='range'].battles-slider {
+				height: 10px;
+
+				&::-webkit-slider-thumb {
+					width: 36px;
+					height: 36px;
+				}
+			}
+		}
+
+		.input-container {
+			width: 128px;
+			height: 48px;
+			border-width: 3px;
+
+			input.battles-input {
+				font-size: 28px;
+				padding-right: 6px;
+				margin: 8px;
+			}
+
+			.hatch {
+				background-image: repeating-linear-gradient(
+					135deg,
+					rgba(0, 0, 0, 1) 0,
+					rgba(0, 0, 0, 1) 1px,
+					transparent 1px,
+					transparent 4px
+				);
+			}
+		}
+	}
+}
+
+@media (max-width: 600px) {
+	.calculator {
+		.top-container {
+			flex-direction: column;
+			gap: 24px;
+		}
+
+		.bottom-container {
+			flex-direction: column;
+			align-items: center;
+			gap: 20px;
+			display: flex;
+			width: 100%;
+		}
+
+		.config-section {
+			display: flex;
+			flex-direction: column;
+			gap: 18px;
+			margin-top: 80px;
+
+			.section-title {
+				margin: 0;
+				font-size: 20px;
+				align-self: center;
+			}
+
+			.radio-group {
+				display: flex;
+				flex-direction: row;
+				justify-content: center;
+				gap: 16px;
+				align-items: flex-start;
+			}
+
+			.radio-label {
+				margin: 0;
+				font-size: 14px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				text-align: center;
+
+				.radio-input {
+					display: block;
+					margin-bottom: 8px;
+					width: 18px;
+					height: 18px;
+					appearance: none;
+					border: 2px solid #dddddd;
+					border-radius: 50%;
+					background: #dddddd;
+					cursor: pointer;
+					position: relative;
+
+					&:checked {
+						background: #676767;
+						border-color: #ffffff;
+
+						&::after {
+							content: '';
+							position: absolute;
+							top: 50%;
+							left: 50%;
+							transform: translate(-50%, -50%);
+							width: 6px;
+							height: 6px;
+							background: #676767;
+							border-radius: 50%;
+						}
+					}
+				}
+
+				.radio-text {
+					font-size: 12px;
+					line-height: 1.2;
+				}
+			}
+		}
+
+		.experience-section {
+			width: 100%;
+			height: auto;
+			align-items: center;
+			border-top: 1px solid;
+			margin-top: 40px;
+
+			border-image-source: linear-gradient(
+				90deg,
+				rgba(102, 102, 102, 0) 0%,
+				#666666 51%,
+				rgba(102, 102, 102, 0) 100%
+			);
+
+			.experience-display {
+				justify-content: center;
+				margin-top: 16px;
+			}
+		}
+
+		.battles-section {
+			align-items: center;
+
+			.battles-controls {
+				flex-direction: column;
+				align-items: center;
+				gap: 16px;
+			}
+
+			.slider-container {
+				width: 100%;
+				max-width: 300px;
+			}
+
+			.input-container {
+				align-self: center;
+			}
+		}
+
+		.slider-container {
+			width: 100%;
+			max-width: 300px;
+			margin-top: 18px;
+			height: 57px;
+			overflow: visible !important;
+			padding: 14px 22px;
+			position: relative;
+			border-radius: 4px;
+			border: 1px solid transparent;
+			background: linear-gradient(0deg, #252525 0%, #727272 100%) padding-box,
+				linear-gradient(180deg, #4f4f4f 0%, #313131 100%) border-box;
+
+			.slider-track {
+				position: absolute;
+				margin: 0 4px;
+				top: 26px;
+				left: 22px;
+				right: 22px;
+				height: 5px;
+				background: #1d1d1f;
+				border-radius: 4px;
+				z-index: 1;
+			}
+
+			.progress-bar {
+				width: 0;
+				position: absolute;
+				top: 26px;
+				height: 5px;
+				background: linear-gradient(180deg, #ffd100 0%, #997d00 100%);
+				border-radius: 6px;
+				z-index: 2;
+				transition: none;
+				margin-left: 4px;
+			}
+
+			&::before {
+				content: '';
+				position: absolute;
+				top: 22px;
+				left: 22px;
+				right: 22px;
+				height: 13px;
+				background: #262626;
+				border-radius: 6px;
+				z-index: 0;
+			}
+
+			input[type='range'].battles-slider {
+				width: 100%;
+				height: 13px;
+				appearance: none;
+				background: transparent;
+				cursor: pointer;
+				margin-top: 8px;
+				position: relative;
+				z-index: 10;
+
+				&::-webkit-slider-thumb {
+					appearance: none;
+					width: 43px;
+					height: 44px;
+					background: url('/radio-controller.svg') center/contain no-repeat;
+				}
+
+				&::-moz-range-thumb,
+				&::-ms-thumb {
+					border-radius: 50%;
+				}
+			}
+		}
+
+		.input-container {
+			position: relative;
+			margin-top: 40px;
+			width: 128px;
+			height: 48px;
+			border: 4px solid #000;
+			border-radius: 8px;
+			background: linear-gradient(180deg, #4d4a3d 0%, #6e653f 100%);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			input.battles-input {
+				width: 100%;
+				height: 100%;
+				background: transparent;
+				border: none;
+				color: #a19d72;
+				text-align: right;
+				margin: 10px;
+				font-family: Arial;
+				font-weight: 700;
+				font-size: 34px;
+				line-height: 100%;
+				outline: none;
+				position: relative;
+				z-index: 2;
+				padding-right: 8px;
+
+				&::-webkit-outer-spin-button,
+				&::-webkit-inner-spin-button {
+					-webkit-appearance: none;
+					margin: 0;
+				}
+
+				&[type='number'] {
+					-moz-appearance: textfield;
+				}
+			}
+
+			.hatch {
+				position: absolute;
+				inset: 0;
+				background-image: repeating-linear-gradient(
+					135deg,
+					rgba(0, 0, 0, 1) 0,
+					rgba(0, 0, 0, 1) 1px,
+					transparent 1px,
+					transparent 5px
+				);
+				pointer-events: none;
+				z-index: 1;
+			}
+		}
+	}
+
+	.tooltip .calculator,
+	.tooltip .modal-content {
+		overflow: visible !important;
+		transform: none !important;
+	}
+
+	.tooltip .slider-container {
+		overflow: visible !important;
+		position: relative !important;
+		z-index: 10 !important;
+	}
+
+	.tooltip .battles-slider {
+		position: relative !important;
+		z-index: 20 !important;
+	}
+}
+
+@media (max-width: 400px) {
+	.calculator {
+		padding: 16px;
+
+		.top-container {
+			gap: 15px;
+		}
+
+		.bottom-container {
+			gap: 10px;
+			align-items: stretch;
+		}
+
+		.battles-controls {
+			gap: 8px;
+		}
+
+		.input-container,
+		.number-button {
+			align-self: center;
+		}
+	}
+}
